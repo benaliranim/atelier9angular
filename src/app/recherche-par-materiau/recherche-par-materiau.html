@@ -1,0 +1,60 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label>materiau</label> 
+    <select
+      class="form-control form-control-lg"
+      [(ngModel)]="selectedMateriauId"
+      name="selectedMateriauId"
+      (change)="onChange()">
+      <option [value]="0">-- Tous les materiaux --</option>
+      @for(cat of materiaus; track cat.idmateriau) {
+        <option [value]="cat.idmateriau">{{ cat.nommateriau }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-bordered table-hover">
+        @if(meubles.length > 0) {
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>ID</th>
+              <th>Nom du meuble</th>
+              <th>Description</th>
+              <th>Prix (DT)</th>
+              <th>materiau</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+        }
+        
+        <tbody>
+          @for(meuble of meubles; track meuble.idmeuble; let index = $index) {
+            <tr>
+              <td>{{ index + 1 }}</td>
+              <td>{{ meuble.idmeuble }}</td>
+              <td>{{ meuble.nommeuble }}</td>
+              <td>{{ meuble.description }}</td>
+              <td>{{ meuble.prix }}</td>
+              <td>{{ meuble.materiau.nommateriau }}</td>
+              <td>
+                @if(authService.isAdmin()) {
+                  <a class="btn btn-danger me-2" (click)="supprimerMeuble(meuble)">Supprimer</a>
+                  <a class="btn btn-success" [routerLink]="['/updatemeuble', meuble.idmeuble]">Modifier</a>
+                }
+              </td>
+            </tr>
+          }
+
+          @empty {
+            <tr>
+              <td colspan="7"><h4>Aucun meuble trouvé !</h4></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
